@@ -86,6 +86,18 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-0.14em;}
 .boardtotal{margin:2px 2px 10px;font-size:13px;color:var(--muted);line-height:1.4;}
 .boardtotal b{color:var(--ink);font-weight:700;font-size:15px;}
 .rgmode .pricepick{font-size:14px;padding:12px 6px;}
+.swrow{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:12px 14px;margin:0 0 14px;cursor:pointer;font-weight:600;font-size:15px;}
+.swrow input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;}
+.swknob{position:relative;flex:0 0 auto;width:46px;height:28px;border-radius:14px;background:var(--hair-strong);transition:background .18s;}
+.swknob::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .18s;}
+.swrow input:checked + .swknob{background:var(--rust);}
+.swrow input:checked + .swknob::after{transform:translateX(18px);}
+.swrow input:focus-visible + .swknob{outline:2px solid var(--rust);outline-offset:2px;}
+.priceoffnote{display:none;margin:0 2px 6px;}
+.priceoff .priceoffnote{display:block;}
+.priceoff .priceonly{display:none;}
+#priceBtn.muted{opacity:.55;border-style:dashed;}
+.catman .row .pricebtn.off{opacity:.45;text-decoration:line-through;}
 .catman .row .pricebtn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1px solid var(--hair-strong);background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;}
 .card{break-inside:avoid;margin-bottom:10px;background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--hair);position:relative;display:inline-block;width:100%;touch-action:manipulation;}
 .card.pinned{touch-action:none;}
@@ -254,11 +266,12 @@ button.pill{border:none;cursor:pointer;font-family:inherit;}
 .cropper{background:#15100e;}
 .cropper .dhead{background:#15100e;border-bottom:1px solid rgba(255,255,255,.1);}
 .cropper .dhead button{background:rgba(255,255,255,.12);border-color:transparent;color:#fdfaf3;}
-.crhint{color:#cfc6b4;font-size:12.5px;}
+.crhint{color:#cfc6b4;font-size:12.5px;flex:1;min-width:0;text-align:center;padding:0 8px;}
+.cropper .dhead button:disabled{opacity:.35;}
 .cropper .hint{color:#cfc6b4;text-shadow:none;}
 .crsave{background:var(--gold)!important;color:var(--gold-deep)!important;}
-.crstage{position:relative;width:100%;line-height:0;touch-action:none;}
-.crstage img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none;}
+.crstage{position:relative;width:fit-content;max-width:100%;margin:6px auto;line-height:0;touch-action:none;}
+.crstage img{display:block;max-width:100%;user-select:none;-webkit-user-drag:none;}
 .crbox{position:absolute;border:2px solid var(--gold);box-shadow:0 0 0 2000px rgba(0,0,0,.55);touch-action:none;}
 .crh{position:absolute;width:44px;height:44px;margin:-22px;touch-action:none;display:flex;align-items:center;justify-content:center;}
 .crh::after{content:"";width:22px;height:22px;background:var(--gold);border:2px solid #15100e;border-radius:50%;}
@@ -383,8 +396,8 @@ button.pill{border:none;cursor:pointer;font-family:inherit;}
 .linkpickrow{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--hair);}
 .linkpickrow img{width:40px;height:40px;border-radius:8px;object-fit:cover;background:var(--hair);flex:0 0 auto;}
 .linkpickrow .lpname{flex:1;font-size:14px;}
-.freeformwrap{position:relative;width:100%;background:#15100e;touch-action:none;}
-.freeformwrap canvas{width:100%;height:auto;display:block;touch-action:none;}
+.freeformwrap{position:relative;width:100%;display:flex;justify-content:center;background:#15100e;touch-action:none;}
+.freeformwrap canvas{display:block;max-width:100%;touch-action:none;}
 .brushrow{display:flex;gap:10px;align-items:center;padding:10px 16px;}
 .brushpreviewwrap{width:36px;height:36px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;}
 .brushpreview{display:block;border-radius:50%;background:var(--ink);transition:width .08s,height .08s;}
@@ -492,7 +505,7 @@ function starburstPath(cx,cy,points,outerR,innerR){
 const SHAPE_PATHS={heart:"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",star:"M12 3.5l2.6 5.5 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.8 1.1-5.9L3.5 9.8l5.9-.8z",arrow:"M4 12h13M11 6l6 6-6 6",starburst:starburstPath(12,12,16,10,4)};
 const LINK_LABEL_STYLES=["below","pill","banner","scrim","corner"];
 const ICONS=["utensils","hanger","gift","sparkles","home","plane","heart","tag","camera","star","grid"];
-const BUILD_STAMP="2026-11-01-punchlist-v37";
+const BUILD_STAMP="2026-11-01-punchlist-v39";
 const ic=(n)=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(P[n]||'')+'</svg>';
 
 /* ---------- storage ---------- */
@@ -862,6 +875,13 @@ function priceCfg(catId,subId){
   if(own&&Array.isArray(own.t)&&own.t.length===3&&own.t.every(n=>typeof n==="number"&&isFinite(n)&&n>=0))return {t:own.t.slice(),mode:own.mode==="range"?"range":"sym"};
   return defaultPriceCfg(catId,subId);
 }
+// A section can have its price ranges switched off (stored as prices[key].off=true). The amounts and
+// bands already on its tiles are kept, they are just hidden, so switching back on restores them.
+function priceOn(catId,subId){
+  const c=catObj(catId);
+  const own=c&&c.prices&&c.prices[subId||"_"];
+  return !(own&&own.off===true);
+}
 function fmtMoney(n){return "$"+(Number.isInteger(n)?n.toLocaleString("en-AU"):n.toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2}));}
 function bandDesc(cfg,i){const t=cfg.t;return i===0?"Under "+fmtMoney(t[0]):i===1?fmtMoney(t[0])+"–"+fmtMoney(t[1]):i===2?fmtMoney(t[1])+"–"+fmtMoney(t[2]):fmtMoney(t[2])+" and over";}
 function bandLabel(cfg,i){
@@ -879,6 +899,7 @@ function normPriceFields(it){
 }
 function priceInfo(it){
   if(!it)return null;
+  if(!priceOn(it.category,it.sub))return null;
   const cfg=priceCfg(it.category,it.sub);
   const isBoard=it.category==="wear"&&it.sub==="boards"&&it.board;
   let amt=(typeof it.priceAmt==="number"&&isFinite(it.priceAmt)&&it.priceAmt>=0)?it.priceAmt:null;
@@ -905,7 +926,7 @@ function mountPrice(el,tagBox,initial){
   const draw=()=>{
     if(!el.isConnected)return;
     // An Outfit's price comes from the photos on its board, so there is nothing to type here.
-    const hide=tagBox._cat==="wear"&&tagBox._sub==="boards";
+    const hide=(tagBox._cat==="wear"&&tagBox._sub==="boards")||!priceOn(tagBox._cat,tagBox._sub);
     if(el.parentElement)el.parentElement.style.display=hide?"none":"";
     if(hide){el.innerHTML="";return;}
     const cfg=cfgNow();
@@ -948,6 +969,18 @@ function priceScopeNow(){
   const agg=!!(isEditableSubs(activeCat)&&cc&&cc.subs&&cc.subs.length&&!sub);
   return {agg,catId:activeCat,subId:sub};
 }
+// "on": normal Price button. "off": a fixed section (Wear/Eat) with prices off keeps a muted
+// chip so it can be switched back on. "hide": a Gifts/Misc section (turned back on from the
+// section list) or an All view where every section is off.
+function priceBtnMode(){
+  const sc=priceScopeNow();
+  if(sc.agg){
+    const c0=catObj(sc.catId);
+    return (c0.subs||[]).some(su=>priceOn(sc.catId,su.id))?"on":"hide";
+  }
+  if(priceOn(sc.catId,sc.subId))return "on";
+  return(isEditableSubs(sc.catId)&&sc.subId)?"hide":"off";
+}
 function priceFilterLabel(){
   if(priceFilter===null)return "";
   const sc=priceScopeNow();
@@ -972,7 +1005,7 @@ function openPriceSheet(){
     closeLayer();render();
   }));
   const ed=document.getElementById("pxEdit");
-  if(ed)ed.addEventListener("click",()=>openPriceRangeEditor(sc.catId,sc.subId,()=>openPriceSheet()));
+  if(ed)ed.addEventListener("click",()=>openPriceRangeEditor(sc.catId,sc.subId,()=>{if(priceOn(sc.catId,sc.subId))openPriceSheet();else closeLayer();}));
 }
 function rangeFieldsHTML(cfg,pre){
   const row=(bl,word,k)=>`<label class="rg"><span class="bl">${bl}</span><em>${word}</em><span class="cur">$</span><input id="${pre}${k}" inputmode="decimal" autocomplete="off" value="${cfg.t["ABC".indexOf(k)]}"></label>`;
@@ -996,25 +1029,42 @@ function wireRangeFields(pre,startMode){
     return {t,mode};
   };
 }
+function switchHTML(id,on,label){
+  return `<label class="swrow"><span>${label}</span><input type="checkbox" id="${id}"${on?" checked":""}><i class="swknob" aria-hidden="true"></i></label>`;
+}
 function openPriceRangeEditor(catId,subId,onDone){
   const c=catObj(catId);if(!c)return;
   const cfg=priceCfg(catId,subId);
+  const wasOn=priceOn(catId,subId);
   sheet("Price ranges · "+esc(priceWhereName(catId,subId)),
-    `<p class="hint" style="margin:-4px 0 14px;font-size:13px">Four bands. Type the amount where each one ends.</p>
-     ${rangeFieldsHTML(cfg,"rg")}
-     <button class="primary" id="rgSave" style="margin-top:16px">Save ranges</button>
-     <button class="ghost" id="rgReset" style="margin-top:10px">Back to the starting ranges</button>`);
+    `<div id="rgWrap" class="${wasOn?"":"priceoff"}">
+     ${switchHTML("rgOn",wasOn,"Use price ranges here")}
+     <p class="hint priceoffnote" style="font-size:13px">No price field, price tag or price filter here. Prices already entered are kept, just hidden. Switch back on to see them again.</p>
+     <div class="priceonly">
+       <p class="hint" style="margin:-4px 0 14px;font-size:13px">Four bands. Type the amount where each one ends.</p>
+       ${rangeFieldsHTML(cfg,"rg")}
+     </div>
+     <button class="primary" id="rgSave" style="margin-top:16px">${wasOn?"Save ranges":"Save"}</button>
+     <button class="ghost priceonly" id="rgReset" style="margin-top:10px">Back to the starting ranges</button></div>`);
   const read=wireRangeFields("rg",cfg.mode);
-  const finish=async(val)=>{
+  const wrap=document.getElementById("rgWrap"),sw=document.getElementById("rgOn"),saveBtn=document.getElementById("rgSave");
+  sw.addEventListener("change",()=>{wrap.classList.toggle("priceoff",!sw.checked);saveBtn.textContent=sw.checked?"Save ranges":"Save";});
+  const finish=async(val,off,msg)=>{
     if(!c.prices)c.prices={};
-    if(val)c.prices[subId||"_"]={t:val.t,mode:val.mode};else delete c.prices[subId||"_"];
+    const key=subId||"_";
+    if(off){const cur=priceCfg(catId,subId);c.prices[key]={t:cur.t,mode:cur.mode,off:true};}
+    else if(val)c.prices[key]={t:val.t,mode:val.mode};
+    else delete c.prices[key];
     await persistCats();
     render();
-    toast(val?"Price ranges saved.":"Back to the starting ranges.");
+    toast(msg);
     (onDone||closeLayer)();
   };
-  document.getElementById("rgSave").addEventListener("click",()=>{const v=read();if(v)finish(v);});
-  document.getElementById("rgReset").addEventListener("click",()=>finish(null));
+  saveBtn.addEventListener("click",()=>{
+    if(!sw.checked){finish(null,true,"Price ranges turned off here.");return;}
+    const v=read();if(v)finish(v,false,wasOn?"Price ranges saved.":"Price ranges are back on.");
+  });
+  document.getElementById("rgReset").addEventListener("click",()=>finish(null,false,"Back to the starting ranges."));
 }
 function openNewSectionForm(catId){
   const c=catObj(catId);if(!c)return;
@@ -1022,20 +1072,26 @@ function openNewSectionForm(catId){
   const cfg=defaultPriceCfg(catId,null);
   sheet("New section in "+esc(catName(catId)),
     `<label class="f"><span>Name</span><input id="nsName" maxlength="18" placeholder="e.g. Birthday" autocomplete="off"></label>
-     <div class="f"><span>Price ranges for this section</span><div style="margin-top:8px">${rangeFieldsHTML(cfg,"ns")}</div></div>
+     <div id="nsWrap">
+     ${switchHTML("nsOn",true,"Use price ranges")}
+     <div class="f priceonly"><span>Price ranges for this section</span><div style="margin-top:8px">${rangeFieldsHTML(cfg,"ns")}</div></div>
+     <p class="hint priceoffnote" style="font-size:13px">This section won't have a price field, price tag or price filter. You can switch it on later from the $ button in the section list.</p></div>
      <button class="primary" id="nsSave" disabled>Create section</button>`);
   const read=wireRangeFields("ns",cfg.mode);
+  const nsOn=document.getElementById("nsOn");
+  nsOn.addEventListener("change",()=>document.getElementById("nsWrap").classList.toggle("priceoff",!nsOn.checked));
   const nm=document.getElementById("nsName"),save=document.getElementById("nsSave");
   nm.addEventListener("input",()=>{save.disabled=!nm.value.trim();});
   nm.focus();
   save.addEventListener("click",async()=>{
     const name=nm.value.trim();if(!name)return;
-    const val=read();if(!val)return;
+    const useP=nsOn.checked;
+    const val=useP?read():{t:cfg.t.slice(),mode:cfg.mode};if(!val)return;
     let base=slugify(name)||"section",id=base,n=2;
     while(c.subs.some(x=>x.id===id)){id=base+"-"+n;n++;}
     c.subs.push({id,name});
     if(!c.prices)c.prices={};
-    c.prices[id]={t:val.t,mode:val.mode};
+    c.prices[id]=useP?{t:val.t,mode:val.mode}:{t:val.t,mode:val.mode,off:true};
     await persistCats();
     render();
     openSectionManager(catId);
@@ -1354,6 +1410,7 @@ function render(){
   const curSub=cc&&cc.subs&&cc.subs.length?subSel[activeCat]:null;
   const editableFiltering=editable&&cc&&cc.subs&&cc.subs.length&&curSub&&curSub!=="__all__";
   const subL=(fixedSubs?(" · "+subName(activeCat,subSel[activeCat])):(editableFiltering?(" · "+subName(activeCat,curSub)):""));
+  if(priceFilter!==null&&priceBtnMode()!=="on")priceFilter=null;
   let ttl;
   if(searching) ttl="Search";
   else { ttl=favOnly?("Favourites · "+catName(activeCat)):catName(activeCat); if(tagFilter) ttl+=" · "+tagDisplay(tagFilter)+(subKidFilter?" · "+subKidFilter:""); if(priceFilter!==null) ttl+=" · "+priceFilterLabel(); }
@@ -1385,9 +1442,11 @@ function render(){
   sortBtn.innerHTML=ic('sort')+" "+SORT_MODES.find(m=>m.id===sortMode).label;
   sortBtn.style.display=list.length?"":"none";
   const priceBtn=document.getElementById("priceBtn");
-  priceBtn.style.display=searching?"none":"";
+  const pMode=priceBtnMode();
+  priceBtn.style.display=(searching||pMode==="hide")?"none":"";
   priceBtn.classList.toggle("on",priceFilter!==null);
-  priceBtn.innerHTML=ic('dollar')+" "+(priceFilter!==null?esc(priceFilterLabel()):"Price");
+  priceBtn.classList.toggle("muted",pMode==="off");
+  priceBtn.innerHTML=pMode==="off"?ic('dollar')+" Price off":ic('dollar')+" "+(priceFilter!==null?esc(priceFilterLabel()):"Price");
 
   const grid=document.getElementById("grid");
   if(!list.length){
@@ -1511,7 +1570,7 @@ function openSectionManager(catId){
   const renderRows=()=>{
     const rowsEl=document.getElementById("secRows");
     if(!rowsEl)return;
-    rowsEl.innerHTML=(c.subs||[]).length?(c.subs||[]).map(su=>`<div class="row" data-id="${su.id}"><input value="${esc(su.name)}" maxlength="18" placeholder="Section name"><button class="pricebtn" aria-label="Price ranges for this section" title="Price ranges">$</button><button class="del" aria-label="Remove section">${ic('x')}</button></div>`).join(""):`<p class="hint" style="margin:4px 2px 12px">No sections yet — add one below.</p>`;
+    rowsEl.innerHTML=(c.subs||[]).length?(c.subs||[]).map(su=>`<div class="row" data-id="${su.id}"><input value="${esc(su.name)}" maxlength="18" placeholder="Section name"><button class="pricebtn${priceOn(catId,su.id)?"":" off"}" aria-label="Price ranges for this section${priceOn(catId,su.id)?"":" (off)"}" title="${priceOn(catId,su.id)?"Price ranges":"Price ranges are off"}">$</button><button class="del" aria-label="Remove section">${ic('x')}</button></div>`).join(""):`<p class="hint" style="margin:4px 2px 12px">No sections yet — add one below.</p>`;
     rowsEl.querySelectorAll(".row").forEach(row=>{
       const rowId=row.dataset.id;
       const input=row.querySelector("input");
@@ -1556,7 +1615,7 @@ function openSectionManager(catId){
   sheet("Sections in "+catName(catId),
     `<div class="catman" id="secRows"></div>
      <button class="ghost" id="secAdd">${ic('plus')} Add section</button>
-     <p class="hint" style="margin-top:14px">Every change here saves right away — rename by typing, then tapping away. Tap $ to set a section's price ranges. Tap × once, then tap it again to confirm removal (no popup needed). Items in a removed section become unsorted, not deleted.</p>`);
+     <p class="hint" style="margin-top:14px">Every change here saves right away — rename by typing, then tapping away. Tap $ to set a section's price ranges or switch them off (a struck-through $ means off). Tap × once, then tap it again to confirm removal (no popup needed). Items in a removed section become unsorted, not deleted.</p>`);
   renderRows();
   document.getElementById("secAdd").addEventListener("click",()=>openNewSectionForm(catId));
 }
@@ -1936,7 +1995,11 @@ document.getElementById("fab").innerHTML=ic('plus');
 document.getElementById("search").addEventListener("input",e=>{query=e.target.value;render();});
 document.getElementById("favBtn").addEventListener("click",()=>{favOnly=!favOnly;render();});
 document.getElementById("sortBtn").addEventListener("click",openSortSheet);
-document.getElementById("priceBtn").addEventListener("click",openPriceSheet);
+document.getElementById("priceBtn").addEventListener("click",()=>{
+  const sc=priceScopeNow();
+  if(!sc.agg&&!priceOn(sc.catId,sc.subId))openPriceRangeEditor(sc.catId,sc.subId);
+  else openPriceSheet();
+});
 document.getElementById("setBtn").addEventListener("click",openCatManager);
 document.getElementById("backupBtn").addEventListener("click",openBackupSheet);
 document.getElementById("tagbar").addEventListener("click",e=>{if(e.target.closest("[data-tagmanage]")){openTagManager(activeCat);return;}const b=e.target.closest("[data-tag]");if(!b)return;const t=b.dataset.tag;tagFilter=(tagFilter&&tagFilter.toLowerCase()===t.toLowerCase())?null:t;subKidFilter=null;render();});
@@ -2795,7 +2858,7 @@ function pieceRenderHTML(p){
   const sel=p.id===selectedPieceId;
   const handles=sel?`<span class="brotate" data-handle="rotate">${ic('rotate')}</span><span class="brhandle" data-handle="resize"></span><span class="bdelpiece" data-handle="delpiece">${ic('x')}</span>`:"";
   let pamt=null;
-  if(p.kind==="photo"&&typeof p.price==="number")pamt=p.price;
+  if(p.kind==="photo"&&typeof p.price==="number"&&priceOn("wear","boards"))pamt=p.price;
   else if(p.kind==="link"){const li=itemsFind(p.linkItemId);const lpi=isLookItem(li)?priceInfo(li):null;if(lpi&&lpi.amt!==null)pamt=lpi.amt;}
   const ptag=pamt!==null?`<span class="bppricetag">${esc(fmtMoney(pamt))}</span>`:"";
   return `<div class="bpiece ${sel?'selected':''}" data-piece="${p.id}" data-kind="${p.kind}" style="${style}"><div class="bpinner">${inner}</div>${ptag}${handles}</div>`;
@@ -2819,6 +2882,7 @@ function applyBoardBackground(it,wrap){
 /* ---------- outfit price: photo pieces added up ---------- */
 function isLookItem(li){return !!(li&&li.category==="wear"&&li.sub==="outfits");}
 function boardPriceTotal(it){
+  if(!priceOn("wear","boards"))return {total:0,priced:0,count:0,bandOnly:0,off:true};
   let total=0,priced=0,count=0,bandOnly=0;
   ((it.board&&it.board.pieces)||[]).forEach(p=>{
     if(p.kind==="photo"){
@@ -2837,11 +2901,13 @@ function boardPriceTotal(it){
 }
 function syncBoardPrice(it){
   const b=boardPriceTotal(it);
+  if(b.off)return;
   if(b.priced){it.priceAmt=b.total;it.priceBand=bandForAmount(priceCfg(it.category,it.sub),b.total);}
   else{it.priceAmt=null;it.priceBand=null;}
 }
 function boardTotalHTML(it,editing){
   const b=boardPriceTotal(it);
+  if(b.off)return "";
   if(!b.priced)return editing?"Looks on the board bring their price with them. For a photo, select it and tap Price. The outfit total adds up here.":"";
   const pi=priceInfo({category:it.category,sub:it.sub,priceAmt:b.total});
   return `Outfit total <b>${esc(pi.pill)}</b> · ${b.priced} of ${b.count} ${b.count===1?"item":"items"} priced${b.bandOnly?" · a Look with only a band isn't counted":""}`;
@@ -2990,7 +3056,7 @@ function renderPieceTools(it){
   else if(p.kind==="text")extra=`<button class="ptool" data-pt="edittext">${ic('edit')} Edit text</button>`;
   else if(p.kind==="shape"){extra=`<button class="ptool" data-pt="color">${ic('sparkles')} Colour</button>`;if(p.shape!=="arrow")extra+=`<button class="ptool" data-pt="shapestyle">${ic('circle')} Style</button>`;}
   else if(p.kind==="pen")extra=`<button class="ptool" data-pt="color">${ic('sparkles')} Colour</button>`;
-  const priceTool=p.kind==="photo"?`<button class="ptool" data-pt="price">${ic('dollar')} ${typeof p.price==="number"?esc(fmtMoney(p.price)):"Price"}</button>`:"";
+  const priceTool=(p.kind==="photo"&&priceOn("wear","boards"))?`<button class="ptool" data-pt="price">${ic('dollar')} ${typeof p.price==="number"?esc(fmtMoney(p.price)):"Price"}</button>`:"";
   box.innerHTML=`<div class="piecetools">
     ${priceTool}
     <button class="ptool" data-pt="front">${ic('front')} Forward</button>
@@ -3234,6 +3300,17 @@ function addBoardPhoto(it){
   };
   inp.click();
 }
+// Sizes a photo (or canvas) so the whole thing, plus the buttons around it, fits on the screen
+// at once. Big photos used to run off the bottom and push the controls out of reach.
+function fitToScreen(el,natW,natH,reserveEls){
+  const root=el.closest(".detail");if(!root||!natW||!natH)return;
+  const reserved=reserveEls.reduce((a,e)=>{if(!e)return a;const cs=getComputedStyle(e);return a+e.offsetHeight+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);},0)+16;
+  const availW=Math.max(120,root.clientWidth);
+  const availH=Math.max(160,window.innerHeight-reserved);
+  const sc=Math.min(availW/natW,availH/natH);
+  el.style.width=Math.max(1,Math.round(natW*sc))+"px";
+  el.style.height=Math.max(1,Math.round(natH*sc))+"px";
+}
 function openCutoutChoiceSheet(dataURL,onResult,returnTo,title){
   // returnTo is how the caller wants back into whatever screen it came from once
   // a choice is made — it defaults to reopening the collage board (the original,
@@ -3262,9 +3339,19 @@ function runBoardRectCrop(dataURL,onDone,returnTo){
     <div class="crfoot"><p class="hint" style="text-align:center">Drag a corner or a side, then tap the check.</p></div>
   </div>`;
   const img=document.getElementById("bcrImg"),box=document.getElementById("bcrBox");
-  document.getElementById("bcrCancel").addEventListener("click",()=>{returnTo();});
+  const root=img.closest(".detail");
+  const fit=()=>fitToScreen(img,img.naturalWidth,img.naturalHeight,[root.querySelector(".dhead"),root.querySelector(".crfoot")]);
   let cropState=null;
-  const setup=()=>{const sw=img.clientWidth,sh=img.clientHeight;const ix=sw*0.08,iy=sh*0.08;cropState={x:ix,y:iy,w:sw-ix*2,h:sh-iy*2,sw,sh};paint();};
+  const onResize=()=>{
+    if(!img.isConnected){window.removeEventListener("resize",onResize);return;}
+    if(!cropState)return;
+    const ow=cropState.sw,oh=cropState.sh;fit();
+    const nw=img.clientWidth,nh=img.clientHeight,fx=nw/ow,fy=nh/oh;
+    cropState={x:cropState.x*fx,y:cropState.y*fy,w:cropState.w*fx,h:cropState.h*fy,sw:nw,sh:nh};paint();
+  };
+  window.addEventListener("resize",onResize);
+  document.getElementById("bcrCancel").addEventListener("click",()=>{returnTo();});
+  const setup=()=>{fit();const sw=img.clientWidth,sh=img.clientHeight;const ix=sw*0.08,iy=sh*0.08;cropState={x:ix,y:iy,w:sw-ix*2,h:sh-iy*2,sw,sh};paint();};
   const paint=()=>{box.style.left=cropState.x+"px";box.style.top=cropState.y+"px";box.style.width=cropState.w+"px";box.style.height=cropState.h+"px";};
   const clamp=()=>{
     cropState.w=Math.max(40,Math.min(cropState.w,cropState.sw-cropState.x));
@@ -3314,7 +3401,7 @@ function runBoardFreeformCutout(dataURL,onDone,returnTo){
   returnTo=returnTo||(()=>{closeLayer();openBoardEditor(boardItemId);});
   const maxBrush=Math.max(60,Math.round(window.innerWidth*0.25));
   layer.innerHTML=`<div class="detail cropper">
-    <div class="dhead"><button id="ffCancel" aria-label="Cancel">${ic('x')}</button><span class="crhint">Drag to erase the background.</span><button id="ffSave" class="crsave" aria-label="Done">${ic('check')}</button></div>
+    <div class="dhead"><button id="ffCancel" aria-label="Cancel">${ic('x')}</button><span class="crhint">Drag to erase the background.</span><div class="hbtns"><button id="ffUndo" aria-label="Undo the last stroke" title="Undo" disabled>${ic('undo')}</button><button id="ffSave" class="crsave" aria-label="Done">${ic('check')}</button></div></div>
     <div class="freeformwrap" id="ffWrap"><canvas id="ffCanvas"></canvas></div>
     <div class="brushrow">
       <span class="brushpreviewwrap"><span class="brushpreview" id="ffBrushPreview"></span></span>
@@ -3322,10 +3409,9 @@ function runBoardFreeformCutout(dataURL,onDone,returnTo){
       <span class="brushsizelabel" id="ffBrushLabel">16px</span>
     </div>
     <div class="brushrow">
-      <button class="ghost" id="ffUndo" style="margin-top:0;flex:1">${ic('undo')} Undo</button>
-      <button class="ghost" id="ffReset" style="margin-top:0;flex:1">Reset</button>
+      <button class="ghost" id="ffReset" style="margin-top:0;flex:1">Start again</button>
     </div>
-    <p class="hint" style="text-align:center;padding:0 16px 16px">Drag over the parts you want to remove — slowly around the edges works best. Drag the slider to resize the brush.</p>
+    <p class="hint" id="ffHint" style="text-align:center;padding:0 16px 16px">Drag over the parts you want to remove — slowly around the edges works best. Use the arrow at the top to undo a stroke.</p>
   </div>`;
   const canvas=document.getElementById("ffCanvas"),wrap=document.getElementById("ffWrap");
   const ctx=canvas.getContext("2d");
@@ -3340,23 +3426,30 @@ function runBoardFreeformCutout(dataURL,onDone,returnTo){
   slider.addEventListener("input",()=>{brush=+slider.value;updateBrushUI();});
   const img=new Image();
   const undoStack=[];
-  const pushUndo=()=>{try{undoStack.push(ctx.getImageData(0,0,canvas.width,canvas.height));}catch(e){}if(undoStack.length>16)undoStack.shift();};
+  const undoBtn=document.getElementById("ffUndo");
+  const syncUndo=()=>{undoBtn.disabled=undoStack.length<=1;};
+  const pushUndo=()=>{try{undoStack.push(ctx.getImageData(0,0,canvas.width,canvas.height));}catch(e){}if(undoStack.length>17)undoStack.shift();syncUndo();};
+  const root=canvas.closest(".detail");
+  const fit=()=>fitToScreen(canvas,canvas.width,canvas.height,[root.querySelector(".dhead"),root.querySelectorAll(".brushrow")[0],root.querySelectorAll(".brushrow")[1],document.getElementById("ffHint")]);
+  const onResize=()=>{if(!canvas.isConnected){window.removeEventListener("resize",onResize);return;}fit();};
+  window.addEventListener("resize",onResize);
   img.onload=()=>{
     const maxSide=1000;let w=img.naturalWidth,h=img.naturalHeight;
     if(Math.max(w,h)>maxSide){const s=maxSide/Math.max(w,h);w*=s;h*=s;}
     canvas.width=Math.round(w);canvas.height=Math.round(h);
     ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    fit();
     pushUndo();
   };
   img.src=dataURL;
   document.getElementById("ffCancel").addEventListener("click",()=>{returnTo();});
-  document.getElementById("ffUndo").addEventListener("click",()=>{if(undoStack.length>1){undoStack.pop();ctx.putImageData(undoStack[undoStack.length-1],0,0);}});
+  undoBtn.addEventListener("click",()=>{if(undoStack.length>1){undoStack.pop();ctx.putImageData(undoStack[undoStack.length-1],0,0);syncUndo();}});
   document.getElementById("ffReset").addEventListener("click",()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);pushUndo();});
   let erasing=false,lastX=0,lastY=0;
   const toCanvasXY=(e)=>{const r=canvas.getBoundingClientRect();const sx=canvas.width/r.width,sy=canvas.height/r.height;return {x:(e.clientX-r.left)*sx,y:(e.clientY-r.top)*sy};};
   const eraseAt=(x,y,px,py)=>{
     ctx.save();ctx.globalCompositeOperation="destination-out";ctx.lineCap="round";ctx.lineJoin="round";
-    ctx.lineWidth=brush*(canvas.width/(wrap.clientWidth||canvas.width));
+    ctx.lineWidth=brush*(canvas.width/(canvas.getBoundingClientRect().width||canvas.width));
     ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(x,y);ctx.stroke();
     ctx.beginPath();ctx.arc(x,y,ctx.lineWidth/2,0,Math.PI*2);ctx.fill();
     ctx.restore();
