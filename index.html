@@ -523,7 +523,7 @@ function starburstPath(cx,cy,points,outerR,innerR){
 const SHAPE_PATHS={heart:"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",star:"M12 3.5l2.6 5.5 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.8 1.1-5.9L3.5 9.8l5.9-.8z",arrow:"M4 12h13M11 6l6 6-6 6",starburst:starburstPath(12,12,16,10,4)};
 const LINK_LABEL_STYLES=["below","pill","banner","scrim","corner"];
 const ICONS=["utensils","hanger","gift","sparkles","home","plane","heart","tag","camera","star","grid"];
-const BUILD_STAMP="2026-12-26-punchlist-v43";
+const BUILD_STAMP="2026-12-26-punchlist-v44";
 const ic=(n)=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(P[n]||'')+'</svg>';
 
 /* ---------- storage ---------- */
@@ -1856,11 +1856,16 @@ function layoutGrid(){
   const n=window.matchMedia("(min-width:560px)").matches?3:2;
   const GAP=10;
   const colH=new Array(n).fill(0);
-  [...grid.children].forEach(c=>{
-    if(!c.classList||!c.classList.contains("card"))return;
+  const cards=[...grid.children].filter(c=>c.classList&&c.classList.contains("card"));
+  // Read every height first, then write every position. Reading and writing card by card
+  // made the browser re-lay-out the whole grid once per card, which is what made taps and
+  // typing lag once a section held a couple of hundred tiles.
+  if(grid._cols!==n){cards.forEach(c=>{c.style.gridColumn="";});grid._cols=n;}
+  const hs=cards.map(c=>Math.ceil(c.getBoundingClientRect().height)+GAP);
+  cards.forEach((c,k)=>{
     let col=0;
     for(let i=1;i<n;i++)if(colH[i]<colH[col]-0.5)col=i;
-    const h=Math.ceil(c.getBoundingClientRect().height)+GAP;
+    const h=hs[k];
     c.style.gridColumn=String(col+1);
     c.style.gridRowEnd="span "+Math.max(1,h);
     colH[col]+=h;
@@ -1881,6 +1886,28 @@ window.addEventListener("resize",queueGridLayout);
 document.addEventListener("load",e=>{if(e.target&&e.target.tagName==="IMG"&&e.target.closest&&e.target.closest("#grid"))queueGridLayout();},true);
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(queueGridLayout).catch(()=>{});}
 
+/* Photos are kept as base64 text. Writing that text into the grid's HTML on every redraw meant
+   re-reading megabytes of it (a 1400px photo is about 300 KB of text) and the browser decoding every
+   photo again. A short blob: link to the same bytes is built once per photo and reused, so a redraw
+   only moves a few dozen characters per tile. */
+const _imgUrls=new Map();
+function imgSrc(id){
+  const d=imgCache[id];
+  if(!d||typeof d!=="string"||d.indexOf("data:")!==0||d.length<20000)return d||"";
+  const e=_imgUrls.get(id);
+  if(e&&e.src===d)return e.url;
+  try{
+    const comma=d.indexOf(",");
+    const mime=(d.slice(5,comma).split(";")[0])||"image/jpeg";
+    const bin=atob(d.slice(comma+1));
+    const u8=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    const url=URL.createObjectURL(new Blob([u8],{type:mime}));
+    if(e)URL.revokeObjectURL(e.url);
+    _imgUrls.set(id,{src:d,url});
+    return url;
+  }catch(err){return d;}
+}
 function render(){
   const searching=query.trim().length>0;
   if(subKidFilter&&(!tagFilter||!subPillsOn(activeCat,currentSub())||!kidsOf(activeCat,currentSub(),tagFilter).length))subKidFilter=null;
@@ -1980,7 +2007,7 @@ function render(){
     const cap=(titleHtml||it.note||hasChips)?`<div class="brandcap" style="${softVars}">${titleHtml?`<div class="t">${titleHtml}</div>`:""}${it.note?`<div class="n">${esc(it.note)}</div>`:""}${hasChips?`<div class="tagrow">${chips}</div>`:""}</div>`:"";
     if(showPhoto){
       const pagesBadge=eatIds.length>1?`<button class="pagesbadge" data-act="menu" data-id="${it.id}" aria-label="View photos">${ic('layers')} ${eatIds.length}</button>`:"";
-      return `<div class="card brandcard ${isLogo?'haslogo':'hasphoto'}${it.pinned?' pinned':''}" data-act="open" data-id="${it.id}"><div class="${isLogo?'logoph':'photoph'}"><img src="${imgCache[thumbId]||""}" alt="">${icons}${pinBadge}${needs}${pagesBadge}</div>${cap}</div>`;
+      return `<div class="card brandcard ${isLogo?'haslogo':'hasphoto'}${it.pinned?' pinned':''}" data-act="open" data-id="${it.id}"><div class="${isLogo?'logoph':'photoph'}"><img src="${imgSrc(thumbId)}" alt="">${icons}${pinBadge}${needs}${pagesBadge}</div>${cap}</div>`;
     }
     return `<div class="card brandcard nologo${it.pinned?' pinned':''}" data-act="open" data-id="${it.id}">${icons}${pinBadge}${needs}${cap}</div>`;
   }).join("");
